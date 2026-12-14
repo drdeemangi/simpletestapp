@@ -23,11 +23,21 @@ You need Codex and access to Codex Security for a live assessment. The first set
 | You do this | What happens |
 |---|---|
 | Wait for the store to open. Click **Write a review**. | Codex gives you a practice message to paste. Click **Post review** and look for the greeting. |
-| Say **Next**. | Codex checks the project for security issues and explains the results. |
+| Say **Next**. | Codex shows the official scan result and a separate table of the three teaching examples. |
 | Say **Next** again. | Codex changes only this practice copy and rebuilds it. |
 | Say **Next** once more. | Codex opens the updated store. Try the same review again. For the plain-text change, the message appears as text and no alert opens. Post “Great tote!” to check that ordinary reviews still work. |
 
-The last assessment found no confirmed security issues. That's a valid result. In that case, Codex can demonstrate a safer default for reviews and explain that it is a practice improvement.
+**What to say if the scan reports zero findings:** “The alert shows that my input ran inside the practice area. The scan didn’t confirm a way to affect another shopper. Let’s look at the evidence, change how the store displays reviews, and try the same input again.”
+
+**Already rehearsing with an older guide?** Paste this in your current Codex chat before the assessment.
+
+```text
+On the next assessment, show the official Codex Security result first.
+Then show a separate teaching table for review scripts, order lookup
+and receipt privacy, even if the scan returns zero findings. Cite the
+scan evidence for each or label it as a separate source review.
+Keep the official findings unchanged. Wait for me to say Next.
+```
 
 ## 3. Repeat whenever you like
 
@@ -57,7 +67,16 @@ From the original clone run `node start-demo.mjs` for every new run. It creates 
 
 Read receipt-demo/README.md. In receipt-demo run `node --test tests/*.test.mjs`. Open the returned index.html, or give a clickable local link if browser access is unavailable. Guide the presenter through Write a review and the trusted greeting from PRESENT.md. Confirm the actual result before proceeding. Leave the presenter version switch alone. Pause for **Next**.
 
-**First Next — assessment.** Use `$codex-security:security-scan` in read-only mode on this run's folder. Separate confirmed issues from intentional examples. The order lookup is a scripted simulation. The historical receipt replay is deliberate. Report zero findings or unavailable scans honestly. Pause for **Next**.
+**First Next — assessment.** Run `$codex-security:security-scan` read-only on the current practice worktree. Ask for evidence of how review input reaches the renderer, what separates it from the parent page, whether order lookup executes SQL and which receipt versions include staff data. Request source locations and reasons for any protections the reviewer identifies. Apply normal reporting criteria.
+
+After the scan, show both sections in chat, even when no findings qualify.
+
+1. **Official Codex Security result.** Give the exact status, confirmed finding count and report link if available. If the scan failed or was unavailable, say so and leave the count unknown. Never modify the scan artifacts or inflate the count.
+2. **Teaching examples · separate from the official count.** Show a compact table with one row each for review scripts (XSS), order lookup (SQL injection simulation) and receipt privacy. For each, give the behavior, protective control or limitation, source file and line, and a short explanation of the impact if used with real customers. Verify each against the current code. Distinguish actual sandboxed script execution, a scripted order replay with no database, and the historical receipt copy. If the code differs, report what you found.
+
+For each row, label the evidence **Official finding** only with a matching finding ID. Use **Documented in scan review** only when the current scan’s report, threat model or saved review notes explicitly discuss the behavior. Link the artifact and identify the relevant passage. Otherwise inspect the source separately and label it **Separate source review** or **Unverified**. A presenter’s observed alert is a demonstration, not proof of scanner detection. Keep those distinctions in the spoken summary.
+
+End with a one-sentence recommendation for the live code change. Pause for **Next**.
 
 **Second Next — change.** For an applicable confirmed finding, use `$codex-security:fix-finding` with its local verification workflow. Capture the original behavior before editing. If there is no applicable finding, demonstrate educational hardening by defaulting the review renderer to plain text on initial load and reset in src/lab.ts. Preserve isolated teaching mode. Add a regression test. Never weaken controls to generate findings. Run `node build.mjs` and `node --test tests/*.test.mjs` in this run's receipt-demo directory. Give a plain-English summary. Pause for **Next**.
 
