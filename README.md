@@ -38,3 +38,54 @@ Your computer might show **Start Juniper.html**. That’s the same file. When yo
 This is a practice store. Use only fictional information and your own trusted examples. The order exposure is a simulation. No purchases or payments are made.
 
 [Read the presenter guide](receipt-demo/PRESENT.md) · [Download the full presenter package](https://github.com/drdeemangi/simpletestapp/raw/refs/heads/main/receipt-demo.zip) · [Test results](receipt-demo/EVIDENCE.md) · [Developer notes](receipt-demo/README.md)
+
+## Optional · Make your own copy with an AI agent
+
+**Just running the demo? You’re done.** Follow these steps only if you want to change the demo and keep your version on GitHub.
+
+1. Sign in to GitHub and [make a copy in your account](https://github.com/drdeemangi/simpletestapp/fork). Choose your account under **Owner**, then click **Create fork**. A fork is your own GitHub copy. This one is public, so keep the data fictional.
+2. Check that your name appears before the project name. Copy that page’s web address.
+3. Open Codex or another coding agent with access to your copy. Paste the address into the chat, then copy and paste the instructions below. If you already have your own copy on your computer, open that folder in the agent first.
+
+### Copy this message
+
+```text
+Help me maintain my own copy of Juniper Supply. Use the GitHub address
+I provided. Make routine decisions for me. I don't want to run commands.
+
+1. Check that the destination belongs to my account. Clone my fork
+   (download a working copy) if needed. If I already cloned the original,
+   keep my local work and use my fork for uploads. Never push changes
+   or open a pull request against drdeemangi/simpletestapp.
+
+2. Read README.md and receipt-demo/README.md. Work on a new branch
+   in my fork. Update both ZIP download links in the main README to
+   use my fork and its default branch. Keep the one-click download first.
+
+3. Keep the demo offline and use only fictional data. Make any edits
+   I requested in the source files. Keep the review sandbox, simulated
+   order exposure and original receipt example separate from the fixes.
+
+4. Follow the developer notes. From receipt-demo, run node build.mjs,
+   node guide.mjs and node --test tests/*.test.mjs. Arrange any required
+   developer tools for me. People opening the demo need only a browser.
+
+5. Rebuild both ZIP files at the top of the repository. Juniper.zip
+   must contain only index.html renamed to Start Juniper.html, with no
+   enclosing folder. In receipt-demo.zip keep the receipt-demo folder
+   containing index.html, PRESENT.html, PRESENT.md and EVIDENCE.md.
+
+6. Extract the new Juniper.zip and open Start Juniper.html offline.
+   Follow the README walkthrough and verify the order count goes
+   from 1 to 3 to 0 and back to 1. Check reset and the receipt tests.
+   Report any checks you couldn't run. Never claim an untested result.
+
+7. Save the changes to my fork and open a pull request there for me
+   to review. Verify the destination before publishing. Do not merge
+   or deploy. Give me the review link, a direct download link for the
+   tested branch, and simple instructions for opening my version.
+```
+
+**Next time**, open the same project in your agent, paste the message again and add the change you want. For example, “Rename the store to Pine Street Goods and update the presenter notes to match.”
+
+[GitHub’s guide to making your own copy](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo)
