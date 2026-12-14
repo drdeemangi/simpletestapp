@@ -8,7 +8,8 @@ Open **Codex** on your computer. Choose your usual Juniper project folder. If yo
 
 ```text
 Help me run the Juniper demo. I'm new to GitHub. Do the setup for me.
-Use my existing project if it has LIVE-DEMO.md and start-demo.mjs.
+Use my existing project if it has start-demo.mjs and LIVE-DEMO.md
+includes “Teaching examples · separate from the official count”.
 Otherwise download a fresh working copy of
 https://github.com/drdeemangi/simpletestapp.git
 into a new, separate folder. Leave any older copy alone.
@@ -28,16 +29,6 @@ You need Codex and access to Codex Security for a live assessment. The first set
 | Say **Next** once more. | Codex opens the updated store. Try the same review again. For the plain-text change, the message appears as text and no alert opens. Post “Great tote!” to check that ordinary reviews still work. |
 
 **What to say if the scan reports zero findings:** “The alert shows that my input ran inside the practice area. The scan didn’t confirm a way to affect another shopper. Let’s look at the evidence, change how the store displays reviews, and try the same input again.”
-
-**Already rehearsing with an older guide?** Paste this in your current Codex chat before the assessment.
-
-```text
-On the next assessment, show the official Codex Security result first.
-Then show a separate teaching table for review scripts, order lookup
-and receipt privacy, even if the scan returns zero findings. Cite the
-scan evidence for each or label it as a separate source review.
-Keep the official findings unchanged. Wait for me to say Next.
-```
 
 ## 3. Repeat whenever you like
 
@@ -69,10 +60,10 @@ Read receipt-demo/README.md. In receipt-demo run `node --test tests/*.test.mjs`.
 
 **First Next — assessment.** Run `$codex-security:security-scan` read-only on the current practice worktree. Ask for evidence of how review input reaches the renderer, what separates it from the parent page, whether order lookup executes SQL and which receipt versions include staff data. Request source locations and reasons for any protections the reviewer identifies. Apply normal reporting criteria.
 
-After the scan, show both sections in chat, even when no findings qualify.
+Automatically show both sections in chat when the scan ends, even if it is unavailable or no findings qualify. Do not ask the presenter for another prompt. Use these instructions throughout the session even when the practice branch contains an older guide.
 
 1. **Official Codex Security result.** Give the exact status, confirmed finding count and report link if available. If the scan failed or was unavailable, say so and leave the count unknown. Never modify the scan artifacts or inflate the count.
-2. **Teaching examples · separate from the official count.** Show a compact table with one row each for review scripts (XSS), order lookup (SQL injection simulation) and receipt privacy. For each, give the behavior, protective control or limitation, source file and line, and a short explanation of the impact if used with real customers. Verify each against the current code. Distinguish actual sandboxed script execution, a scripted order replay with no database, and the historical receipt copy. If the code differs, report what you found.
+2. **Teaching examples · separate from the official count.** Show a compact table with one row each for review scripts (XSS), order lookup (SQL injection simulation) and receipt privacy. For each, give the behavior, protective control or limitation, source file and line, and a short explanation of the impact if used with real customers. Below the table, show a brief input-to-output trace, the relevant weakness category (CWE-79, CWE-89 or CWE-200 as teaching references only), what changes in the corrected version, and the recommended defense. Explain any simulated controls explicitly. Verify each against the current code. Distinguish actual sandboxed script execution, a scripted order replay with no database, and the historical receipt copy. If the code differs, report what you found.
 
 For each row, label the evidence **Official finding** only with a matching finding ID. Use **Documented in scan review** only when the current scan’s report, threat model or saved review notes explicitly discuss the behavior. Link the artifact and identify the relevant passage. Otherwise inspect the source separately and label it **Separate source review** or **Unverified**. A presenter’s observed alert is a demonstration, not proof of scanner detection. Keep those distinctions in the spoken summary.
 
