@@ -1,0 +1,76 @@
+import {el} from "./dom.ts"
+import {setupStore, resetStore} from "./store.ts"
+import {makeReceipt} from "./receipt.ts"
+
+const field=el("entry") as HTMLTextAreaElement
+const number=el("orderNumber") as HTMLInputElement
+const receipt=makeReceipt({id:"JS-1042",items:[{name:"Canvas tote",quantity:2,unitPrice:24}]})
+let count=1
+function line(tag:string,value:string) {
+  const element=document.createElement(tag)
+  element.textContent=value
+  return element
+}
+
+// No HTML parser or frame receives the shopper's review.
+el("composer").onsubmit=event=>{
+  event.preventDefault()
+  if (!field.value.trim()) return
+  const item=document.createElement("section")
+  const body=line("div",field.value)
+  body.className="reviewText"
+  item.append(line("strong","You"),body)
+  el("feed").prepend(item)
+  el("feed").scrollTop=0
+  el("count").textContent=String(++count)
+  field.value=""
+}
+
+// One synthetic shipment. No other customers are shipped in the file.
+function track() {
+  const matches=el("matches")
+  matches.replaceChildren()
+  const found=number.value.trim().toUpperCase()===receipt.id
+  el("outcome").textContent=found ? "Your shipment" : "Order not found"
+  el("reason").textContent=found ? "" : "Check your confirmation email and try again."
+  if (!found) return
+  const box=document.createElement("article")
+  box.className="panel order"
+  const heading=line("div","")
+  heading.className="bar"
+  const status=line("small","In transit")
+  status.className="good"
+  heading.append(line("b",receipt.id),status)
+  box.append(heading,line("small","Ship to"),line("strong","Maya Reed"),line("p","18 Linden Walk, Pine Cove, OR"))
+  matches.append(box)
+  const paper=line("article","")
+  paper.className="panel order"
+  paper.id="paper"
+  paper.append(line("h2","Customer receipt"))
+  for (const item of receipt.items)
+    paper.append(line("p",item.name+" · "+item.quantity+" × $"+item.unitPrice.toFixed(2)))
+  paper.append(line("strong","Total $"+receipt.total.toFixed(2)))
+  matches.append(paper)
+}
+number.onfocus=()=>number.select()
+number.oninput=track
+el("trackForm").onsubmit=event=>{event.preventDefault();track()}
+function show(step:number) {
+  el("lab").hidden=step!==3
+  el("sql").hidden=step!==4
+  document.title="Juniper Supply · Rebuilt · "+(step===3?"Storefront":"Track My Order")
+  window.scrollTo(0,0)
+}
+function reset() {
+  resetStore()
+  field.value=""
+  el("feed").replaceChildren()
+  count=1
+  el("count").textContent="1"
+  number.value=receipt.id
+  track()
+  show(3)
+}
+el("restart").onclick=reset
+setupStore(show)
+reset()

@@ -8,12 +8,12 @@ Open **Codex** on your computer. Choose your usual Juniper project folder. If yo
 
 ```text
 Help me run the Juniper demo. I'm new to GitHub. Do the setup for me.
-Use my existing project if it has start-demo.mjs and LIVE-DEMO.md
-includes “Teaching examples · separate from the official count”.
+Keep this LIVE-DEMO.md and its demo-tools folder for every stage.
+Use my existing project if it is a Git clone with start-demo.mjs.
 Otherwise download a fresh working copy of
 https://github.com/drdeemangi/simpletestapp.git
 into a new, separate folder. Leave any older copy alone.
-Read LIVE-DEMO.md and follow its instructions for Codex.
+Follow the instructions for Codex in this original LIVE-DEMO.md.
 Start a new demo. Tell me what to click, then wait for me to say Next.
 ```
 
@@ -24,11 +24,15 @@ You need Codex and access to Codex Security for a live assessment. The first set
 | You do this | What happens |
 |---|---|
 | Wait for the store to open. Click **Write a review**. | Codex gives you a practice message to paste. Click **Post review** and look for the greeting. |
-| Say **Next**. | Codex shows the official scan result and a separate table of the three teaching examples. |
-| Say **Next** again. | Codex changes only this practice copy and rebuilds it. |
-| Say **Next** once more. | Codex opens the updated store. Try the same review again. For the plain-text change, the message appears as text and no alert opens. Post “Great tote!” to check that ordinary reviews still work. |
+| Say **Next**. | Codex opens **Assessment.html**. Show the diagrams. Click **Evidence & recommendation** under any example. |
+| Say **Next** again. | Codex rebuilds only this practice copy. **Before.html** keeps the original. **After.html** is the updated store. |
+| Say **Next** once more. | Click **Open rebuilt store** in the refreshed report. Post the same review. Look for plain text and no alert. Post “Great tote!” to check normal reviews. |
 
 **What to say if the scan reports zero findings:** “The alert shows that my input ran inside the practice area. The scan didn’t confirm a way to affect another shopper. Let’s look at the evidence, change how the store displays reviews, and try the same input again.”
+
+**Your visual walkthrough**　Open the report in the new practice folder. Follow the arrows from left to right. The top row shows what the training version does. The second row shows the proposed or rebuilt behavior. The report says when browser checks are pending. The green check appears only after automated browser checks pass.
+
+To take the walkthrough to another computer, copy **Assessment.html**, **Before.html** and **After.html** into the same folder. Open **Assessment.html**. The original ZIP files always contain the training version.
 
 ## 3. Repeat whenever you like
 
@@ -50,9 +54,9 @@ You need Codex and access to Codex Security for a live assessment. The first set
 
 ### How to run the session
 
-Read this section even when collapsed. Give one short action at a time. End each stage with the next cue. Accept “Next” for the next stage and “New demo” at any time. Also accept “Run assessment”, “Remediate” and “Verify”. Never assume an unfinished stage succeeded.
+Read this section even when collapsed. Remember the absolute path to the demo-tools directory beside this guide. When using a separate clone, run the scripts by that absolute path with the practice worktree root as the working directory. Keep using this guide even if a different copy exists in the clone. Give one short action at a time. End each stage with the next cue. Accept “Next” for the next stage and “New demo” at any time. Also accept “Run assessment”, “Remediate” and “Verify”. Never assume an unfinished stage succeeded.
 
-**Start or New demo.** Keep track of the original project path throughout the chat. If a fresh clone is needed, use a unique new folder and the public source above. Never overwrite an existing folder. Check for Git, Node 26, TypeScript, esbuild and the Codex Security skills. Arrange missing developer tools if permitted and report any blocker plainly. No GitHub writes, deployment, resets, branch switching in the original folder or deleting old work.
+**Start or New demo.** Keep track of the original project path throughout the chat. If a fresh clone is needed, use a unique new folder and the public source above. Never overwrite an existing folder. Check for Git, Node 26, TypeScript, esbuild, Playwright with Chromium and the Codex Security skills. Ensure tsc and esbuild are on PATH and Playwright is resolvable by Node. Arrange missing developer tools if permitted and report any blocker plainly. No GitHub writes, deployment, resets, branch switching in the original folder or deleting old work.
 
 From the original clone run `node start-demo.mjs` for every new run. It creates a private local branch and a separate working folder using the known training version. If the clone is outdated, lacks the verified training history or has a mismatched baseline tag, leave it untouched and use a fresh official clone instead. Do not move an existing tag. If the helper fails for other reasons, diagnose them before proceeding. Keep the helper's returned folder and branch for the current run. Do all subsequent editing, scanning, building and testing there.
 
@@ -67,10 +71,10 @@ Automatically show both sections in chat when the scan ends, even if it is unava
 
 For each row, label the evidence **Official finding** only with a matching finding ID. Use **Documented in scan review** only when the current scan’s report, threat model or saved review notes explicitly discuss the behavior. Link the artifact and identify the relevant passage. Otherwise inspect the source separately and label it **Separate source review** or **Unverified**. A presenter’s observed alert is a demonstration, not proof of scanner detection. Keep those distinctions in the spoken summary.
 
-End with a one-sentence recommendation for the live code change. Pause for **Next**.
+After scan completion, use the practice worktree root as the working directory. Run `node demo-tools/report.mjs "<completed scan directory>"` with the actual absolute directory for this run only. This generates Assessment.html and saves Before.html. If this run has older instructions, use absolute paths to the scripts from the original clone. If no compatible scan is available, run without the argument and explain why no official count appears. Never substitute a previous scan. Open Assessment.html, explain the diagrams and pause for **Next**.
 
-**Second Next — change.** For an applicable confirmed finding, use `$codex-security:fix-finding` with its local verification workflow. Capture the original behavior before editing. If there is no applicable finding, demonstrate educational hardening by defaulting the review renderer to plain text on initial load and reset in src/lab.ts. Preserve isolated teaching mode. Add a regression test. Never weaken controls to generate findings. Run `node build.mjs` and `node --test tests/*.test.mjs` in this run's receipt-demo directory. Give a plain-English summary. Pause for **Next**.
+**Second Next — change.** For an applicable confirmed finding use `$codex-security:fix-finding` and the local verification workflow, then build and test that change independently. Do not overwrite it with the training rebuild. Otherwise, for the training exercise, compare the original review behavior with the expected plain-text behavior before making changes. Then run `node demo-tools/rebuild.mjs` from the worktree root. It applies prepared source changes, runs the build and tests and writes After.html. This is educational hardening. Show the actual source change. Keep the original page for comparison. Pause for **Next**.
 
-**Third Next — verify.** For a confirmed finding use `$codex-security:verify-fix` read-only. Keep its verdict separate from ordinary tests. Open the newly built index.html in a fresh tab, never the ZIP or an old build. Repeat the same check and legitimate-use control. For review hardening, verify literal text, no alert and a normal review before using any presenter switches. If you cannot control the browser, guide the presenter and mark unobserved checks clearly. End with “Say New demo to repeat.”
+**Third Next — verify.** For a confirmed finding use `$codex-security:verify-fix` read-only and keep its verdict separate from the browser comparison. For the rehearsal run `node demo-tools/verify.cjs` from the practice worktree root. It checks both pages offline in Chromium and records their file hashes on success. Regenerate Assessment.html with the same report command as above and reopen it. If a tool is unavailable or a check fails, report that and leave the browser status pending. Never fake the test record. Guide the presenter through Open rebuilt store, Write a review, the same greeting and one ordinary review. End with “Say New demo to repeat.”
 
 </details>

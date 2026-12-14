@@ -2,7 +2,15 @@
 
 **Want Codex to check, change and retest the app?** [Start the repeatable live demo](LIVE-DEMO.md). Copy one message into Codex. No GitHub experience needed.
 
-**Just want to open the store?** Use the download below.
+## [Download the full walkthrough](https://github.com/drdeemangi/simpletestapp/raw/refs/heads/main/Juniper-Walkthrough.zip)
+
+1. Open **Downloads**. On Windows, right-click **Juniper-Walkthrough.zip** and choose **Extract All → Extract**. On a Mac, double-click the ZIP.
+2. Keep the three files together. Double-click **Assessment.html** (it may appear as **Assessment**).
+3. Click **Open original**. Choose **Write a review** and try the [practice greeting](receipt-demo/PRESENT.md). Return to the report tab and click **Open rebuilt store**. Post the same review again. This time the text should appear without an alert.
+
+This is a saved rehearsal with diagrams and test results. The original scan reported zero official findings. The three examples illustrate security concepts in a fictional store. Use the [live demo guide](LIVE-DEMO.md) to run a new assessment in Codex.
+
+**Only want the original practice store?** Use the smaller download below.
 
 ## [⬇ Download Juniper.zip](https://github.com/drdeemangi/simpletestapp/raw/refs/heads/main/Juniper.zip)
 
