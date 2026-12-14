@@ -1,5 +1,9 @@
 # Juniper Supply demo
 
+**Want Codex to check, change and retest the app?** [Start the repeatable live demo](LIVE-DEMO.md). Copy one message into Codex. No GitHub experience needed.
+
+**Just want to open the store?** Use the download below.
+
 ## [⬇ Download Juniper.zip](https://github.com/drdeemangi/simpletestapp/raw/refs/heads/main/Juniper.zip)
 
 Click the download link above on a Windows PC or Mac. **That’s the only download you need.** No account, installation or setup. Once downloaded, the demo works without internet.
@@ -39,15 +43,16 @@ This is a practice store. Use only fictional information and your own trusted ex
 
 [Read the presenter guide](receipt-demo/PRESENT.md) · [Download the full presenter package](https://github.com/drdeemangi/simpletestapp/raw/refs/heads/main/receipt-demo.zip) · [Test results](receipt-demo/EVIDENCE.md) · [Developer notes](receipt-demo/README.md)
 
-## Present a live Codex Security assessment
+## Repeat the live demo with Codex
 
-[Open the repeatable demo guide](LIVE-DEMO.md) for a live assessment, code change and browser verification. If you already cloned this project, open its folder in Codex and say or paste this line.
+1. Open the [live demo guide](LIVE-DEMO.md) and copy the message in step 1 into Codex.
+2. Follow the prompts. Say **Next** to move through the assessment, change and verification.
+3. Say **New demo** to start fresh. Codex makes a separate copy each time. It keeps all earlier work.
 
-> Read LIVE-DEMO.md in this project and follow its presenter prompt. Start a new demo and pause after each phase.
+You never have to create a branch or undo a change. The website’s **Restart demo** button only resets the screen.
 
-Then say **Run assessment**, **Remediate**, **Verify** and **New demo** one at a time. Each run gets a fresh branch. The download above is still all you need for the prepared presentation.
-
-## Optional · Make your own copy with an AI agent
+<details>
+<summary>Optional · Keep your own project on GitHub (skip this for the demo)</summary>
 
 **Just running the demo? You’re done.** Follow these steps only if you want to change the demo and keep your version on GitHub.
 
@@ -97,3 +102,5 @@ I provided. Make routine decisions for me. I don't want to run commands.
 **Next time**, open the same project in your agent, paste the message again and add the change you want. For example, “Rename the store to Pine Street Goods and update the presenter notes to match.”
 
 [GitHub’s guide to making your own copy](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo)
+
+</details>

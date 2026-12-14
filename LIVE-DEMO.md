@@ -1,51 +1,66 @@
-# Run a fresh Juniper demo every time
+# Run the Juniper demo again and again
 
-**Open your cloned project folder in Codex.** For a live assessment you need the full project and Codex Security. The ZIP is for presenting the prepared examples. No terminal commands are needed from you.
+**You never have to create a branch, undo a fix or type a command.** Codex makes a fresh practice copy each time. Previous demos stay on your computer.
 
-Copy this one line into Codex, or say it aloud.
+## 1. Start here
 
-> Read LIVE-DEMO.md in this project and follow its presenter prompt. Start a new demo and pause after each phase.
+Open **Codex** on your computer. Choose your usual Juniper project folder. If you don't have one, open a new empty folder. Start a chat and paste this whole message.
 
-| Say this next | What you should see |
+```text
+Help me run the Juniper demo. I'm new to GitHub. Do the setup for me.
+Use my existing project if it has LIVE-DEMO.md and start-demo.mjs.
+Otherwise download a fresh working copy of
+https://github.com/drdeemangi/simpletestapp.git
+into a new, separate folder. Leave any older copy alone.
+Read LIVE-DEMO.md and follow its instructions for Codex.
+Start a new demo. Tell me what to click, then wait for me to say Next.
+```
+
+You need Codex and access to Codex Security for a live assessment. The first setup needs internet. You don't need to make your own GitHub repository or use the green **Code** button. If Codex asks permission, read the request. This walkthrough shouldn't need to publish anything or ask for a password in chat.
+
+## 2. Follow the prompts
+
+| You do this | What happens |
 |---|---|
-| **Run assessment** | A read-only scan and a plain-English explanation. |
-| **Remediate** | A change on a fresh branch and a rebuilt copy of the app. |
-| **Verify** | The same checks repeated, plus a live browser comparison. |
-| **New demo** | Another clean starting point. Your earlier work stays intact. |
+| Wait for the store to open. Click **Write a review**. | Codex gives you a practice message to paste. Click **Post review** and look for the greeting. |
+| Say **Next**. | Codex checks the project for security issues and explains the results. |
+| Say **Next** again. | Codex changes only this practice copy and rebuilds it. |
+| Say **Next** once more. | Codex opens the updated store. Try the same review again. For the plain-text change, the message appears as text and no alert opens. Post “Great tote!” to check that ordinary reviews still work. |
 
-**Important for your talk:** The last scan reported zero confirmed vulnerabilities. The review sandbox, fictional order replay and historical receipt example are intentional. A live code change can demonstrate hardening even if the scan finds nothing. Say which happened.
+The last assessment found no confirmed security issues. That's a valid result. In that case, Codex can demonstrate a safer default for reviews and explain that it is a practice improvement.
 
-## Presenter prompt for Codex
+## 3. Repeat whenever you like
 
-Act as my demonstration assistant. Handle Git, setup and testing. Give me one short instruction at a time. Treat the spoken commands below as separate stages. Wait for my cue after each one.
+**Same chat:** Say **New demo**. Wait for the fresh store to open, then repeat step 2.
 
-### Start a new demo
+**Another day or a new chat:** Paste the message in step 1 again. Open the original project when possible. You can close old browser tabs. Use the newest window Codex opens.
 
-1. Confirm the local project is Juniper Supply. Read receipt-demo/README.md and check the available tools. Keep everything local. Never push, deploy, merge, delete work or change the original repository on GitHub.
-2. Reuse the local Git tag `demo-baseline`. If missing, identify the original training commit on the default branch, confirm that it contains the training examples and passes the baseline tests, then tag that commit once. Never tag a previous remediation branch or move an existing tag. If the baseline is unclear, ask before choosing.
-3. Create a fresh branch named `demo-YYYY-MM-DD-HHMMSS` from that tag in a separate Git worktree. Use a unique suffix if needed. Keep existing files and previous branches intact. Work only in the new folder.
-4. Run the tests and open that folder’s receipt-demo/index.html. Show me its path and branch. For a simple comparison, click Write a review, post a normal comment and try the trusted greeting example in receipt-demo/PRESENT.md. Record what happens. Use fictional data only. Pause for **Run assessment**.
+**Which reset do I use?** **New demo** gives you the original code again. **Presenter → Restart demo** only resets the current page.
 
-### Run assessment
+## If you get stuck
 
-Use `$codex-security:security-scan` on this worktree only. Keep the assessment offline and read-only. Explain confirmed findings separately from teaching examples. A single quote produces a simulated error. Presenter → Replay exposure selects fictional records. Neither demonstrates a real database exploit. Report zero findings or a blocked scan honestly. Pause for **Remediate**.
+- **I only have the ZIP.** Open an empty folder in Codex and paste the first message. The ZIP alone is for showing the prepared examples.
+- **My colleague already fixed it.** Say “Start a new demo from the original training version. Keep the old demo.” You do not need to undo anything.
+- **I can't use Codex Security.** You can still [download the prepared demo](https://github.com/drdeemangi/simpletestapp/raw/refs/heads/main/Juniper.zip). Explain that you're replaying examples instead of running a live assessment.
+- **What is a branch?** It's a separate line of work. Git keeps track of the different versions on your computer. GitHub is where the shared project lives. Codex handles those details.
 
-### Remediate
+<details>
+<summary>Instructions for Codex · The presenter can skip this section</summary>
 
-For an applicable confirmed finding, use `$codex-security:fix-finding` and its local verification workflow. Capture the original failure before editing. If there is no applicable finding, demonstrate hardening by making plain-text review rendering the default on this branch. Label it as an educational change. Keep the isolated training example available for replay and preserve reset behavior consistently. Never weaken protections to generate a finding.
+### How to run the session
 
-Add a regression check for the change. From receipt-demo run `node build.mjs` and `node --test tests/*.test.mjs`. Resolve build problems and report remaining gaps. Show me the change and pause for **Verify**.
+Read this section even when collapsed. Give one short action at a time. End each stage with the next cue. Accept “Next” for the next stage and “New demo” at any time. Also accept “Run assessment”, “Remediate” and “Verify”. Never assume an unfinished stage succeeded.
 
-### Verify
+**Start or New demo.** Keep track of the original project path throughout the chat. If a fresh clone is needed, use a unique new folder and the public source above. Never overwrite an existing folder. Check for Git, Node 26, TypeScript, esbuild and the Codex Security skills. Arrange missing developer tools if permitted and report any blocker plainly. No GitHub writes, deployment, resets, branch switching in the original folder or deleting old work.
 
-For a confirmed finding, use `$codex-security:verify-fix` in read-only mode. Keep its verdict separate from local tests. For educational hardening, verify the behavior directly. Open the rebuilt index.html from the new worktree in a fresh tab. Avoid the ZIP and any stale tabs.
+From the original clone run `node start-demo.mjs` for every new run. It creates a private local branch and a separate working folder using the known training version. If the clone is outdated, lacks the verified training history or has a mismatched baseline tag, leave it untouched and use a fresh official clone instead. Do not move an existing tag. If the helper fails for other reasons, diagnose them before proceeding. Keep the helper's returned folder and branch for the current run. Do all subsequent editing, scanning, building and testing there.
 
-Repeat the same original input and ordinary-use checks. For review hardening, show the greeting source displayed literally without an alert, then post a normal comment. Do this before touching the version switch. If browser control is unavailable, give me the exact file to open and buttons to click. Mark anything you could not verify. Summarize the before and after results in plain English.
+Read receipt-demo/README.md. In receipt-demo run `node --test tests/*.test.mjs`. Open the returned index.html, or give a clickable local link if browser access is unavailable. Guide the presenter through Write a review and the trusted greeting from PRESENT.md. Confirm the actual result before proceeding. Leave the presenter version switch alone. Pause for **Next**.
 
-### New demo
+**First Next — assessment.** Use `$codex-security:security-scan` in read-only mode on this run's folder. Separate confirmed issues from intentional examples. The order lookup is a scripted simulation. The historical receipt replay is deliberate. Report zero findings or unavailable scans honestly. Pause for **Next**.
 
-Repeat the first stage from the unchanged tag in another worktree. Leave the previous demonstration intact. Restart demo inside the website resets the screen only.
+**Second Next — change.** For an applicable confirmed finding, use `$codex-security:fix-finding` with its local verification workflow. Capture the original behavior before editing. If there is no applicable finding, demonstrate educational hardening by defaulting the review renderer to plain text on initial load and reset in src/lab.ts. Preserve isolated teaching mode. Add a regression test. Never weaken controls to generate findings. Run `node build.mjs` and `node --test tests/*.test.mjs` in this run's receipt-demo directory. Give a plain-English summary. Pause for **Next**.
 
-## Already have an older copy?
+**Third Next — verify.** For a confirmed finding use `$codex-security:verify-fix` read-only. Keep its verdict separate from ordinary tests. Open the newly built index.html in a fresh tab, never the ZIP or an old build. Repeat the same check and legitimate-use control. For review hardening, verify literal text, no alert and a normal review before using any presenter switches. If you cannot control the browser, guide the presenter and mark unobserved checks clearly. End with “Say New demo to repeat.”
 
-If you cannot find this file, open the [latest guide on GitHub](https://github.com/drdeemangi/simpletestapp/blob/main/LIVE-DEMO.md) and copy the presenter prompt into Codex. To get the guide into your local copy, ask Codex to bring over only LIVE-DEMO.md from the original project’s main branch without overwriting your edits or moving your baseline.
+</details>
