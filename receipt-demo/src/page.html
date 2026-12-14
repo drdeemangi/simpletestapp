@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; frame-src 'self' about:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Juniper Supply · Canvas tote</title>
+<style>/*CSS*/</style>
+<div class="tools"><div class="wrap"><small>Local demo · Fictional data</small><details id="presenter"><summary>Presenter</summary>
+<div class="drawer">
+<nav aria-label="Demo steps"><button>Backlog</button><button>Before</button><button>After</button><button>Storefront · XSS</button><button>Order lookup · SQLi</button></nav>
+<div id="reviewTools"><small>Review rendering</small><span id="mode"></span><button id="fix">Show fixed version</button><button id="reuse" hidden>Reuse last review</button><small>Use trusted examples only. One browser alert per post.</small></div>
+<div id="orderTools" hidden><small>Order lookup · Simulation</small><span id="sqlMode"></span><button id="expose">Replay exposure</button><button id="sqlFix">Show fixed version</button><button id="normal">Check my order</button></div>
+<button id="restart">↻　Restart demo</button>
+</div></details>
+</div></div>
+<header><div class="wrap">
+<div class="shoplinks"><button id="shop">Shop</button><button id="track">Track My Order</button><button id="reviews">Reviews</button></div>
+<div class="brand"><svg aria-hidden="true" width="32" height="36" viewBox="0 0 32 36" fill="currentColor"><path d="M16 1 5 16h6L2 26h12v8h4v-8h12l-9-10h6Z"/></svg>Juniper Supply</div>
+
+<button id="bagOpen"><svg width="21" height="23" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16l2 16H2L4 8zM8 11V6a4 4 0 0 1 8 0v5"/></svg> Bag (<span id="bagCount">0</span>)</button>
+</div></header>
+<dialog id="bag" aria-labelledby="bagTitle"><div class="bar"><h2 id="bagTitle">Your bag</h2><button id="closeBag" aria-label="Close bag">✕</button></div><div id="bagItems"></div><div class="bar subtotal"><b>Subtotal</b><b id="subtotal"></b></div><button class="primary" id="continue">Continue shopping</button><small>Demo store · No payments or orders</small></dialog>
+<main>
+<section id="backlog" hidden>
+<h1>Findings backlog</h1>
+<p>Four open findings. Which one puts customers at risk today?</p>
+<div class="panel table"><table id="queue" aria-label="Fictional findings">
+<thead><tr><th>Finding</th><th>Reach</th><th>Impact</th><th>Owner</th><th>Priority</th></tr></thead>
+<tbody>
+<tr><td>J-01　Staff notes on receipts</td><td>Every receipt with a note</td><td>Private details disclosed</td><td>Checkout</td><td><b class="tag">Fix first</b></td></tr>
+<tr><td>J-02　High-severity dependency alert</td><td>Isolated build tool</td><td>Release risk uncertain</td><td>Build team</td><td>Check reach next</td></tr>
+<tr><td>J-03　Test logs kept too long</td><td>Internal testing</td><td>Unneeded data retained</td><td>Operations</td><td>Plan cleanup</td></tr>
+<tr><td>J-04　Missing browser header</td><td>Static staff help page</td><td>Less browser protection</td><td>Web team</td><td>Plan hardening</td></tr>
+</tbody></table></div>
+<div class="callout bar"><div><h2>Why J-01 comes first</h2>
+<p>We assume every populated note reaches a customer and may reveal sensitive staff decisions. That can damage trust and trigger support calls, while the other risks have narrower or uncertain reach.</p>
+<small>Revisit the ranking if the build tool can affect shipped software.</small></div>
+<button class="primary" id="start" style="flex:none">Review J-01　→</button></div>
+</section>
+<section id="review" hidden>
+<div class="bar"><h1 id="heading"></h1><b class="tag">J-01 · Checkout</b></div>
+<p>Compare the staff order with the receipt the customer receives.</p>
+<div class="cards">
+<article class="panel"><div class="bar"><h2>Staff order</h2><small>Employees only</small></div>
+<div id="staffLines"></div>
+<label for="note">Staff note · Preview updates as you type</label>
+<textarea id="note" rows="2" spellcheck="false"></textarea></article>
+<article class="panel"><div class="bar"><h2>Customer receipt</h2><span id="status" aria-live="polite"></span></div>
+<div id="paper"></div></article></div>
+<div id="checks" class="panel bar">
+<div aria-live="polite"><div id="idle">12 checks ready · Fixed test orders</div>
+<div id="report" hidden><span id="privacy"></span><span id="ordinary"></span><span id="compare"></span></div></div>
+<div class="actions"><button id="run" class="primary">Run checks</button><button id="next">Show patched version　→</button></div>
+</div>
+<div class="links">
+<details id="details" hidden><summary>View check results</summary>
+<p>Both versions use the same three test orders, independent of your preview edits.</p>
+<table><thead><tr><th>Check</th><th>Expected</th><th>Observed</th><th>Result</th></tr></thead><tbody id="grid"></tbody></table></details>
+<details id="patch"><summary>View patch</summary><p>Only approved order and item fields enter the new receipt. New public fields need explicit approval.</p><pre id="code"></pre></details>
+<small>Switching versions replays code already in this file.</small>
+</div>
+</section>
+<section id="lab">
+
+<div class="product">
+<div class="photo" id="photo" role="group" aria-label="Fern canvas tote"><button id="prev" aria-label="Previous color">‹</button><button id="nextColor" aria-label="Next color">›</button><span id="position"></span></div>
+<div class="buy">
+<div class="kicker">Bags　/　Everyday carry</div>
+<h1>Everyday Canvas Tote</h1>
+<div class="actions rating"><span class="price">$24.00</span><span class="stars" aria-label="5 stars">★★★★★</span><button id="write">Write a review</button></div>
+<p>Heavy cotton canvas, wide handles and a front pocket for the things you reach for most. Sized for a laptop and the long way home.</p>
+<div class="selection">Color　<b id="current"></b></div>
+<div id="swatches" class="actions"></div>
+<div class="actions purchase"><div class="qty"><button aria-label="Decrease quantity" id="less">−</button><span id="number">1</span><button aria-label="Increase quantity" id="more">+</button></div><button class="primary" id="add">Add to bag</button></div>
+<details><summary>Materials &amp; care</summary><p>100% cotton canvas. Spot clean with cold water and air dry. 15 × 14 × 5 inches.</p></details>
+<details><summary>Shipping &amp; returns</summary><p>Free standard shipping on orders of $50 or more. Return unused items within 30 days.</p></details>
+</div></div>
+<div class="feedback" id="feedback">
+<article class="composerPanel">
+<h2>Write a review</h2>
+<form id="composer">
+<label for="entry">Your review</label>
+<textarea id="entry" placeholder="What did you think of your tote?" rows="3" required autocomplete="off" spellcheck="false"></textarea>
+<div class="actions"><button type="submit" class="primary">Post review</button></div>
+</form>
+</article>
+<article class="comments">
+<div class="bar"><h2>Customer reviews (<span id="count">1</span>)</h2><small>Newest first</small></div>
+<div id="feed" aria-live="polite"></div>
+<section class="sample"><div class="stars">★★★★★</div><strong>Maya R.</strong>　<small>Verified buyer · Fern</small><p>Fits my laptop and a few groceries. The straps are comfortable even when the bag is full.</p></section>
+</article></div>
+</section>
+<section id="sql" hidden>
+
+<div class="bar"><div class="kicker">My account　/　Orders</div><small>Signed in as Maya Reed</small></div>
+<h1>Track My Order</h1>
+<p>Enter the order number from your confirmation email.</p>
+<form id="trackForm">
+<label for="orderNumber">Order number</label>
+<div class="actions"><input type="text" placeholder="JS-1042" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" id="orderNumber"><button class="primary">Track order</button></div>
+</form>
+<div id="response" role="status"><h2 id="outcome"></h2><p id="reason"></p></div>
+<div id="matches"></div>
+<small class="simulation">Fictional order lookup · SQL injection simulation · No live database</small>
+</section>
+<footer>Juniper Supply　 ·　 Everyday carry</footer>
+</main>
+<script>/*APP*/</script>
+</html>
