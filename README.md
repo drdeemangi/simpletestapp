@@ -39,6 +39,14 @@ This is a practice store. Use only fictional information and your own trusted ex
 
 [Read the presenter guide](receipt-demo/PRESENT.md) · [Download the full presenter package](https://github.com/drdeemangi/simpletestapp/raw/refs/heads/main/receipt-demo.zip) · [Test results](receipt-demo/EVIDENCE.md) · [Developer notes](receipt-demo/README.md)
 
+## Present a live Codex Security assessment
+
+[Open the repeatable demo guide](LIVE-DEMO.md) for a live assessment, code change and browser verification. If you already cloned this project, open its folder in Codex and say or paste this line.
+
+> Read LIVE-DEMO.md in this project and follow its presenter prompt. Start a new demo and pause after each phase.
+
+Then say **Run assessment**, **Remediate**, **Verify** and **New demo** one at a time. Each run gets a fresh branch. The download above is still all you need for the prepared presentation.
+
 ## Optional · Make your own copy with an AI agent
 
 **Just running the demo? You’re done.** Follow these steps only if you want to change the demo and keep your version on GitHub.
