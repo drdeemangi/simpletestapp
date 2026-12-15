@@ -21,16 +21,31 @@ You need Codex and access to Codex Security for a live assessment. The first set
 
 ## 2. Follow the prompts
 
+**Where to look during the demo**
+
+- **In Codex**, watch for the skill name and the folder it is checking. The live page shows the latest stage reported by Codex Security. It refreshes every four seconds. A completed assessment shows the official result and a link to the local report.
+- **In the assessment**, choose **Reviews**, **Orders** or **Receipts**. Read the four short sections aloud. Show what can go wrong, point out the evidence, explain the fix, then show how to check it. Choose **Show all** to compare the examples.
+- **During the rebuild and retest**, look for the local tool names. With zero findings, the prepared rebuild and browser comparison are teaching steps. Only an applicable confirmed finding calls for the separate Codex Security repair and verification skills.
+
+**A short script for the audience**
+
+| Example | What you can say |
+|---|---|
+| Reviews | “The browser followed an instruction inside a review. The pop-up proves that happened inside the practice box. Showing the review as plain text keeps the message readable and stops it from running.” |
+| Orders | “This button reveals three made-up orders. It shows why a real store needs to keep order numbers separate from database instructions and check who owns each order.” |
+| Receipts | “Watch the customer copy when I change the private note. The old receipt copies everything. The new one keeps the prices and total while leaving staff notes out.” |
+
+
 | You do this | What happens |
 |---|---|
 | Wait for the store to open. Click **Write a review**. | Codex gives you a practice message to paste. Click **Post review** and look for the greeting. |
-| Say **Next**. | Codex opens **Assessment.html**. Show the diagrams. Click **Evidence & recommendation** under any example. |
+| Say **Next**. | Codex shows the scan in progress, then opens **Assessment.html**. Choose a lesson and show the diagrams. Click **Evidence & recommendation** under any example. |
 | Say **Next** again. | Codex rebuilds only this practice copy. **Before.html** keeps the original. **After.html** is the updated store. |
 | Say **Next** once more. | Click **Open rebuilt store** in the refreshed report. Post the same review. Look for plain text and no alert. Post “Great tote!” to check normal reviews. |
 
 **What to say if the scan reports zero findings:** “The alert shows that my input ran inside the practice area. The scan didn’t confirm a way to affect another shopper. Let’s look at the evidence, change how the store displays reviews, and try the same input again.”
 
-**Your visual walkthrough**　Open the report in the new practice folder. Follow the arrows from left to right. The top row shows what the training version does. The second row shows the proposed or rebuilt behavior. The report says when browser checks are pending. The green check appears only after automated browser checks pass.
+**Your visual walkthrough**　Open the report in the new practice folder. Follow the arrows from left to right. The red arrows show the original behavior. The green arrows show the proposed or rebuilt behavior. The report says when browser checks are pending. The green check appears only after automated browser checks pass.
 
 To take the walkthrough to another computer, copy **Assessment.html**, **Before.html** and **After.html** into the same folder. Open **Assessment.html**. The original ZIP files always contain the training version.
 
@@ -62,7 +77,11 @@ From the original clone run `node start-demo.mjs` for every new run. It creates 
 
 Read receipt-demo/README.md. In receipt-demo run `node --test tests/*.test.mjs`. Open the returned index.html, or give a clickable local link if browser access is unavailable. Guide the presenter through Write a review and the trusted greeting from PRESENT.md. Confirm the actual result before proceeding. Leave the presenter version switch alone. Pause for **Next**.
 
+**Make skill use visible.** Before invoking a skill, name it in chat and identify the current practice folder and branch. Announce actual start and completion separately. Only say a skill ran after the tool confirms it. If the exercise uses local scripts, name them and describe them as local demo tools. Never describe the browser comparison as a Codex Security verdict.
+
 **First Next — assessment.** Run `$codex-security:security-scan` read-only on the current practice worktree. Ask for evidence of how review input reaches the renderer, what separates it from the parent page, whether order lookup executes SQL and which receipt versions include staff data. Request source locations and reasons for any protections the reviewer identifies. Apply normal reporting criteria.
+
+**Show the active scan.** Use the absolute path to the report.mjs beside this original guide and the current practice root as the working directory. When the Standard scan starts, pass just the current scan fields `mode, scope, targetPath, targetRevision, scanId, lifecycle.status, progress.status, progress.phase, progress.updatedAt` as a JSON object on standard input to `node /absolute/path/to/report.mjs --live`. Keep lifecycle and progress as nested objects. Use the scan returned by Codex Security, never sample data or a previous scan. Open the printed sibling HTML path once. Repeat the command with the latest returned scan at each real phase transition. The browser refreshes that page every four seconds. The page is outside the read-only target. If progress data is unavailable, report actual status in chat. When the scan ends, use the normal report command below. The live page forwards to that assessment. On interruption, after the scan stops, use `--stopped` and explain the missing result. Use `--ready` only for a requested pre-scan preview.
 
 Automatically show both sections in chat when the scan ends, even if it is unavailable or no findings qualify. Do not ask the presenter for another prompt. Use these instructions throughout the session even when the practice branch contains an older guide.
 
@@ -73,7 +92,7 @@ For each row, label the evidence **Official finding** only with a matching findi
 
 After scan completion, use the practice worktree root as the working directory. Run `node demo-tools/report.mjs "<completed scan directory>"` with the actual absolute directory for this run only. This generates Assessment.html and saves Before.html. If this run has older instructions, use absolute paths to the scripts from the original clone. If no compatible scan is available, run without the argument and explain why no official count appears. Never substitute a previous scan. Open Assessment.html, explain the diagrams and pause for **Next**.
 
-**Second Next — change.** For an applicable confirmed finding use `$codex-security:fix-finding` and the local verification workflow, then build and test that change independently. Do not overwrite it with the training rebuild. Otherwise, for the training exercise, compare the original review behavior with the expected plain-text behavior before making changes. Then run `node demo-tools/rebuild.mjs` from the worktree root. It applies prepared source changes, runs the build and tests and writes After.html. This is educational hardening. Show the actual source change. Keep the original page for comparison. Pause for **Next**.
+**Second Next — change.** For an applicable confirmed finding use `$codex-security:fix-finding` and the local verification workflow, then build and test that change independently. Do not overwrite it with the training rebuild. Otherwise, for the training exercise, compare the original review behavior with the expected plain-text behavior before making changes. Then run `node demo-tools/rebuild.mjs` from the worktree root. It applies prepared source changes, runs the build and tests and writes After.html. This is educational hardening. Show the actual source change. Keep the original page for comparison. Refresh the assessment with the same report command after the prepared rebuild so the browser checks still show as pending. Pause for **Next**.
 
 **Third Next — verify.** For a confirmed finding use `$codex-security:verify-fix` read-only and keep its verdict separate from the browser comparison. For the rehearsal run `node demo-tools/verify.cjs` from the practice worktree root. It checks both pages offline in Chromium and records their file hashes on success. Regenerate Assessment.html with the same report command as above and reopen it. If a tool is unavailable or a check fails, report that and leave the browser status pending. Never fake the test record. Guide the presenter through Open rebuilt store, Write a review, the same greeting and one ordinary review. End with “Say New demo to repeat.”
 
