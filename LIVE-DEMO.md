@@ -105,29 +105,70 @@ what protects the practice store. Which behavior is simulated?
 Recommend changes, then pause without editing or running another scan.
 ```
 
-### D. Request the changes
+### D. Request remediation
+
+Choose **one path** based on the assessment. Type `$` and select the skill named at the top of the prompt, or paste the whole block.
+
+#### Zero confirmed findings — propose hardening
+
+Use this path for the usual Juniper rehearsal. The skill recommends improvements and leaves the code unchanged. If the scan was unavailable, ask for a source-only proposal and keep the finding count unknown.
 
 ```text
-Follow the change stage in the original LIVE-DEMO.md.
-For an applicable confirmed finding, use Codex Security remediation.
-Otherwise run the prepared Juniper training rebuild.
+$codex-security:propose-security-hardening
+
+Use this practice copy and the current assessment to recommend
+how to keep training features out of the customer-facing store.
+Consider plain-text reviews, order lookup and private receipt fields.
+Explain the tradeoffs and how we'd test the recommended changes.
+Keep the official result separate. Stop before editing anything.
+```
+
+After discussing the proposal, send this separate prompt. The local rebuild applies prepared changes. Compare them with the recommendation before telling the audience what changed.
+
+```text
+Run the training rebuild from the original LIVE-DEMO.md.
 Preserve the original store, run the tests and show the source changes.
+Explain which recommendations the rebuild covers and what remains.
 Refresh the assessment and pause before the browser comparison.
 ```
 
-For the training rebuild, point out **Before.html** and **After.html**. The browser checks should still be pending.
+Point out **Before.html** and **After.html**. Browser checks should still be pending.
+
+#### Confirmed finding — fix the specific issue
+
+Copy the finding ID from this run's official report. Replace `<finding ID>` below. Skip the training rebuild so it cannot overwrite the repair.
+
+```text
+$codex-security:fix-finding
+
+Fix and verify finding <finding ID> from this assessment in the
+current Juniper practice copy. Preserve the original store.
+Make the smallest change that addresses the cause, run the required
+checks and show the diff. Explain any checks that could not run.
+Do not run the prepared rebuild. Pause after reporting the result.
+```
 
 ### E. Verify the result
 
+**After the training rebuild**, send this prompt.
+
 ```text
-Follow the verification stage in the original LIVE-DEMO.md.
-Use Codex Security verification for any confirmed finding you fixed.
-For the training rebuild, run the local before-and-after browser checks.
-Report the results separately. Refresh and open the assessment,
-then guide me through repeating the review.
+Run the local before-and-after browser comparison from the original
+LIVE-DEMO.md. Report the checks separately from the official scan.
+Refresh and open the assessment, then guide me through the review.
 ```
 
 Click **Open rebuilt store → Write a review**. Post the same greeting. Look for the literal text with no alert. Post **Great tote!** to check that ordinary reviews still work.
+
+**After a finding-specific repair**, request a separate read-only check using the same finding ID.
+
+```text
+$codex-security:verify-fix
+
+Independently verify the repair for <finding ID> in this practice
+copy without editing it. Explain what you checked, the verdict
+and any remaining uncertainty. Skip the training rebuild.
+```
 
 ### F. Start another presentation
 
