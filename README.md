@@ -2,6 +2,8 @@
 
 **Want Codex to check, change and retest the app?** [Start the repeatable live demo](LIVE-DEMO.md). Copy one message into Codex. No GitHub experience needed.
 
+**Want to type your own prompts?** [Lead the demo yourself](LIVE-DEMO.md#lead-the-demo-yourself). Let Codex set up the store, then start the security scan, ask for an explanation, request changes and verify the result in separate turns.
+
 **Presenting to a nontechnical audience?** Pick **Reviews**, **Orders** or **Receipts** on the assessment page. Each lesson explains the problem, the evidence, the fix and a simple check. The live guide shows when Codex Security runs and which steps use local demo tools.
 
 ## [Download the full walkthrough](https://github.com/drdeemangi/simpletestapp/raw/refs/heads/main/Juniper-Walkthrough.zip)

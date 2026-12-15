@@ -2,6 +2,8 @@
 
 **You never have to create a branch, undo a fix or type a command.** Codex makes a fresh practice copy each time. Previous demos stay on your computer.
 
+For a guided run, use **Next** at each pause. To start the security scan yourself and choose when to make changes, [lead the demo yourself](#lead-the-demo-yourself).
+
 ## 1. Start here
 
 Open **Codex** on your computer. Choose your usual Juniper project folder. If you don't have one, open a new empty folder. Start a chat and paste this whole message.
@@ -57,6 +59,83 @@ To take the walkthrough to another computer, copy **Assessment.html**, **Before.
 
 **Which reset do I use?** **New demo** gives you the original code again. **Presenter → Restart demo** only resets the current page.
 
+## Lead the demo yourself
+
+Use one Codex chat for the whole presentation. Send **one prompt at a time** and wait for the result. You can rephrase each prompt in your own words. If the original store is already open from step 1 above, skip setup and go straight to **B** after trying the review.
+
+### A. Set up the store
+
+Open the Juniper project in Codex. If you're starting in an empty folder, include the original `LIVE-DEMO.md` and its adjacent `demo-tools` folder.
+
+```text
+Start a fresh Juniper demo. Handle the GitHub setup for me.
+Use my existing Git clone if it has start-demo.mjs. Otherwise clone
+https://github.com/drdeemangi/simpletestapp.git into a new folder.
+Keep older demos intact. Follow this original LIVE-DEMO.md and use
+its demo-tools folder throughout this chat.
+Open the original store and walk me through the practice greeting.
+Stop there. I'll ask for each remaining stage myself.
+```
+
+Click **Write a review**, paste the practice greeting Codex gives you and click **Post review**. Look for **xss** in the dialog or inline notice. Dismiss the dialog if it appears. Leave the Presenter switch alone.
+
+### B. Start Codex Security
+
+Type `$` in Codex and select `codex-security:security-scan`, then add the request below. If you paste the whole block, include the skill name only once.
+
+```text
+$codex-security:security-scan
+
+Run a read-only assessment of this Juniper practice copy.
+Focus on reviews, order lookup and receipt privacy.
+Follow the assessment stage in the original LIVE-DEMO.md.
+Show live progress and open the visual assessment when done.
+Separate confirmed findings from the teaching examples.
+Stop before changing the code.
+```
+
+Watch the live page, then click **Reviews → Evidence & recommendation**. Select **Show all** to compare the three examples. If the scan is unavailable, the official count is unknown. If it completes with zero findings, explain that a local alert alone doesn't show that another shopper could be affected.
+
+### C. Ask for an explanation
+
+```text
+Explain this assessment in plain English using the existing results.
+Show the source lines, what a real customer could experience and
+what protects the practice store. Which behavior is simulated?
+Recommend changes, then pause without editing or running another scan.
+```
+
+### D. Request the changes
+
+```text
+Follow the change stage in the original LIVE-DEMO.md.
+For an applicable confirmed finding, use Codex Security remediation.
+Otherwise run the prepared Juniper training rebuild.
+Preserve the original store, run the tests and show the source changes.
+Refresh the assessment and pause before the browser comparison.
+```
+
+For the training rebuild, point out **Before.html** and **After.html**. The browser checks should still be pending.
+
+### E. Verify the result
+
+```text
+Follow the verification stage in the original LIVE-DEMO.md.
+Use Codex Security verification for any confirmed finding you fixed.
+For the training rebuild, run the local before-and-after browser checks.
+Report the results separately. Refresh and open the assessment,
+then guide me through repeating the review.
+```
+
+Click **Open rebuilt store → Write a review**. Post the same greeting. Look for the literal text with no alert. Post **Great tote!** to check that ordinary reviews still work.
+
+### F. Start another presentation
+
+```text
+Start a new Juniper demo from the original training version.
+Keep the previous demo. Stop after setup so I can lead each stage.
+```
+
 ## If you get stuck
 
 - **I only have the ZIP.** Open an empty folder in Codex and paste the first message. The ZIP alone is for showing the prepared examples.
@@ -70,6 +149,8 @@ To take the walkthrough to another computer, copy **Assessment.html**, **Before.
 ### How to run the session
 
 Read this section even when collapsed. Remember the absolute path to the demo-tools directory beside this guide. When using a separate clone, run the scripts by that absolute path with the practice worktree root as the working directory. Keep using this guide even if a different copy exists in the clone. Give one short action at a time. End each stage with the next cue. Accept “Next” for the next stage and “New demo” at any time. Also accept “Run assessment”, “Remediate” and “Verify”. Never assume an unfinished stage succeeded.
+
+**When the presenter leads the demo.** Follow the same stage instructions below when the presenter asks in their own words. Run only the requested stage and pause. An explanation request uses the existing results without advancing the demo. End with a short suggestion for the next prompt. Resume the guided sequence if the presenter says **Next**.
 
 **Start or New demo.** Keep track of the original project path throughout the chat. If a fresh clone is needed, use a unique new folder and the public source above. Never overwrite an existing folder. Check for Git, Node 26, TypeScript, esbuild, Playwright with Chromium and the Codex Security skills. Ensure tsc and esbuild are on PATH and Playwright is resolvable by Node. Arrange missing developer tools if permitted and report any blocker plainly. No GitHub writes, deployment, resets, branch switching in the original folder or deleting old work.
 
